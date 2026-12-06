@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vishnu SR Technologies — Company Website
 
-## Getting Started
+Technology • Innovation • Digital Growth
 
-First, run the development server:
+Single-page company website for Vishnu SR Technologies (Chennai, Tamil Nadu, India). It uses Next.js (App Router), TypeScript, Tailwind CSS v4, Motion for React and Lucide icons. All enquiries go to WhatsApp. There is no backend or database.
+
+## Requirements
+
+- Node.js 20.9 or newer (tested on Node 22)
+- npm
+
+## Install and run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quality checks and production build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx tsc --noEmit     # TypeScript
+npm run lint         # ESLint
+npm run build        # production build
+npm start            # serve the production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Configuration — edit these files, not the components
 
-## Learn More
+| File | What it controls |
+| --- | --- |
+| `src/config/contact.ts` | WhatsApp/phone number, email, founder, location. **The single source** for every WhatsApp link. |
+| `src/config/site.ts` | Site name, tagline, SEO description, keywords, nav items, social profile URLs |
+| `src/config/services.ts` | All service cards and the enquiry form's service dropdown |
+| `src/lib/whatsapp.ts` | Pre-filled WhatsApp message templates (quote, per-service, enquiry form) |
 
-To learn more about Next.js, take a look at the following resources:
+- **Email:** `email` is empty, so the email is hidden everywhere. Set it in `contact.ts` and it shows up in the contact section, footer and structured data.
+- **Social links:** leave a URL empty and its icon shows as "coming soon". Add the URL in `site.ts` and the icon becomes a link.
+- **Domain:** set `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.yourdomain.com`) in your hosting environment. Canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt` all use it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How WhatsApp enquiries work
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every enquiry action opens the official click-to-chat URL `https://wa.me/<number>?text=<message>` with the message already filled in. Message text is encoded with `encodeURIComponent`.
 
-## Deploy on Vercel
+- **Get a Quote** (header, hero, mobile menu, contact, floating button): general enquiry message
+- **Enquire Now** on each service card: the message names that service
+- **Enquiry form**: validates the fields, then builds a message with name, phone, email, service and project details
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+WhatsApp opens with the message ready to go. **The visitor must press Send.** Nothing is sent automatically, and nothing is stored on the website.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+### Vercel (recommended)
+
+1. Push this folder to a GitHub repository.
+2. In Vercel, choose **Add New → Project** and import the repository. The framework is detected automatically.
+3. Under Environment Variables, add `NEXT_PUBLIC_SITE_URL` = your domain.
+4. Deploy, then attach your custom domain under **Settings → Domains**.
+
+### Any Node.js host
+
+```bash
+npm ci
+NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com npm run build
+npm start -- -p 3000
+```
+
+## Project structure
+
+```
+src/
+  app/            layout (fonts, metadata), page, globals.css, sitemap, robots, OG image, icon
+  components/     Header, Hero, About, Services, ServiceCard, WhyChooseUs, Contact,
+                  EnquiryForm, Footer, WhatsAppButton, StructuredData, MotionProvider
+    ui/           Logo, Button, Reveal, SectionHeading
+    icons/        WhatsApp + social brand icons
+    visuals/      Hero composition (Laptop, DevBoard, HeroVisual)
+  config/         site.ts, contact.ts, services.ts
+  lib/            whatsapp.ts, cn.ts
+public/images/    workspace.svg (About section artwork)
+```

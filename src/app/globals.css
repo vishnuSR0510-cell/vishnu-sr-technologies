@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Brand palette */
+  --color-slate-blue: #94a3b8;
+  --color-slate-blue-light: #cbd5e1;
+  --color-slate-blue-dark: #64748b;
+  --color-charcoal: #171d22;
+  --color-charcoal-deep: #11171c;
+  --color-charcoal-raised: #1e262c;
+  --color-charcoal-line: #2b343c;
+  --color-mist: #f1f5f9;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-drift-slow: drift-alt 30s ease-in-out infinite alternate;
+
+  @keyframes drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(6%, 4%, 0) scale(1.08); }
+  }
+  @keyframes drift-alt {
+    0% { transform: translate3d(0, 0, 0) scale(1.05); }
+    100% { transform: translate3d(-5%, -6%, 0) scale(0.97); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-slate-blue);
+    color: var(--color-charcoal-deep);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-slate-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility shell {
+  /* Matches the Figma layout: 1200px container with 24px inner padding inside 40px page gutters. */
+  margin-inline: auto;
+  width: min(1152px, calc(100% - 2.5rem));
+  @media (min-width: 640px) { width: min(1152px, calc(100% - 4rem)); }
+  @media (min-width: 1024px) { width: min(1152px, calc(100% - 8rem)); }
+}
+
+@layer utilities {
+  /* Fine engineering grid used on dark sections */
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(148 163 184 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(23 29 34 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 29 34 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
