@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: site.url,
-      lastModified: "2026-12-06",
+      lastModified: "2026-12-20",
       changeFrequency: "monthly",
       priority: 1,
     },

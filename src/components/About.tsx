@@ -1,101 +1,101 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
-import { Bot, CircuitBoard, Code2, Sparkles } from "lucide-react";
-import { Reveal, staggerChild, staggerParent } from "./ui/Reveal";
-import { Eyebrow } from "./ui/SectionHeading";
+import { Bot, CircuitBoard, Code2, Layers } from "lucide-react";
+import digitalDashboard from "@/assets/images/svc-business.jpg";
+import webWorkspace from "@/assets/images/svc-web.jpg";
+import { contact } from "@/config/contact";
+import { ImageReveal, Reveal } from "./ui/Reveal";
+import { Accent, Eyebrow } from "./ui/SectionHeading";
 
 const highlights = [
-  { label: "Electronics & Innovation", icon: CircuitBoard },
-  { label: "Software Development", icon: Code2 },
-  { label: "AI & Automation", icon: Bot },
-  { label: "Digital Solutions", icon: Sparkles },
+  { label: "Software development", text: "Web and mobile products, built to last.", icon: Code2 },
+  { label: "AI & workflow automation", text: "Less repetitive work, smoother operations.", icon: Bot },
+  { label: "Embedded systems & IoT", text: "Microcontrollers, sensors and firmware.", icon: CircuitBoard },
+  { label: "Connected product design", text: "Hardware and software planned together.", icon: Layers },
 ];
 
 export function About() {
-  const imageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: imageRef, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-3.5%", "3.5%"]);
-
   return (
-    <section id="about" aria-labelledby="about-title" className="relative bg-white pb-20 pt-24 sm:pt-28 lg:pb-24 lg:pt-32">
-      <div className="shell grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
-        <Reveal y={40} className="relative order-last lg:order-first">
-          <div
-            ref={imageRef}
-            className="relative aspect-[1120/900] overflow-hidden rounded-3xl bg-charcoal shadow-[0_40px_80px_-40px_rgb(17_23_28/0.55)] ring-1 ring-charcoal/10"
-          >
-            <motion.div style={{ y }} className="absolute inset-x-0 inset-y-[-4%]">
-              <Image
-                src="/images/workspace.svg"
-                alt="Electronics and software workspace: a monitor running microcontroller code, a breadboard circuit with LEDs, an ESP32-style board and a smart home control app"
-                fill
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-              />
-            </motion.div>
-          </div>
-          <div className="absolute -bottom-6 left-6 right-6 flex items-center gap-4 rounded-2xl border border-charcoal/5 bg-white/95 p-4 shadow-[0_20px_50px_-20px_rgb(17_23_28/0.35)] backdrop-blur sm:left-auto sm:right-8 sm:w-80">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-charcoal font-display text-sm font-semibold text-slate-blue-light">
-              VC
-            </span>
-            <span>
-              <span className="block text-xs uppercase tracking-[0.16em] text-slate-blue-dark">Founder</span>
-              <span className="block font-display font-semibold text-charcoal">Vishnu Chandrasekaran</span>
-            </span>
-          </div>
-        </Reveal>
+    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden bg-paper py-24 sm:py-32 lg:py-40">
+      <div className="shell grid items-center gap-16 lg:grid-cols-[1fr_1fr] lg:gap-20 xl:gap-28">
+        {/* Image composition */}
+        <div className="relative mx-auto w-full max-w-[560px] pb-16 pr-8 sm:pb-20 sm:pr-16 lg:mx-0">
+          <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-ink-900 shadow-[var(--shadow-deep)]">
+            <Image
+              src={digitalDashboard}
+              alt="Business analytics dashboard displayed on a monitor in a modern workspace"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              className="object-cover object-[45%_center]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
+            <p className="absolute bottom-5 left-5 hidden font-mono sm:block text-[10px] uppercase tracking-[0.2em] text-ink-200">
+              Fig. 02 — Digital business systems
+            </p>
+          </ImageReveal>
 
+          <ImageReveal
+            delay={0.25}
+            className="absolute bottom-0 right-0 aspect-[4/3] w-[52%] overflow-hidden rounded-2xl border-[6px] border-paper bg-ink-900 shadow-[var(--shadow-card-hover)]"
+          >
+            <Image
+              src={webWorkspace}
+              alt="Laptop displaying a web development workspace"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 290px, 46vw"
+              className="object-cover"
+            />
+          </ImageReveal>
+
+          <Reveal
+            delay={0.4}
+            className="absolute left-4 top-6 rounded-2xl border border-white/10 bg-ink-950/75 px-4 py-3 text-white backdrop-blur-md sm:-left-6 sm:top-10"
+          >
+            <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-brass-300">Founder-led</span>
+            <span className="mt-1 block text-sm font-semibold">{contact.person}</span>
+          </Reveal>
+        </div>
+
+        {/* Copy */}
         <div>
           <Reveal>
-            <Eyebrow>About Us</Eyebrow>
+            <Eyebrow index="01">About us</Eyebrow>
             <h2
               id="about-title"
-              className="mt-4 font-display text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl lg:text-[44px] lg:leading-[1.1]"
+              className="mt-5 text-balance font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.035em] text-ink-950 sm:text-5xl lg:text-[54px]"
             >
-              About Vishnu SR Technologies
+              Digital solutions. <Accent>Thoughtful</Accent> engineering.
             </h2>
-            <p className="mt-4 font-display text-xl font-medium text-slate-blue-dark">Built on Passion. Driven by Innovation.</p>
           </Reveal>
 
-          <Reveal delay={0.1} className="mt-6 space-y-4 text-[15px] leading-relaxed text-charcoal/75 sm:text-base">
+          <Reveal delay={0.08} className="mt-7 space-y-5 text-base leading-[1.8] text-ink-600 sm:text-[17px]">
             <p>
-              Vishnu SR Technologies is an emerging technology and digital solutions venture founded by{" "}
-              <strong className="font-semibold text-charcoal">Vishnu Chandrasekaran</strong>.
+              Vishnu SR Technologies is a digital solutions and technology partner based in {contact.location.city}.
+              We build practical software for businesses, institutions and individuals, with electronics and connected
+              technologies as an added strength.
             </p>
             <p>
-              Driven by an interest in electronics, software development and emerging technologies, we aim to make
-              practical technology solutions accessible to students, educational institutions and businesses.
-            </p>
-            <p>
-              From developing electronics projects and home automation systems to building websites, applications and
-              AI-powered solutions, our goal is to transform ideas into practical solutions.
+              From websites, mobile applications and automated workflows to embedded prototypes and connected devices,
+              the work is guided by clear communication, useful design and solutions that fit the people who use them.
             </p>
           </Reveal>
 
-          <motion.ul
-            variants={staggerParent}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            className="mt-9 grid gap-3 sm:grid-cols-2"
-          >
-            {highlights.map(({ label, icon: Icon }) => (
-              <motion.li
-                key={label}
-                variants={staggerChild}
-                whileHover={{ y: -3 }}
-                className="group flex items-center gap-3 rounded-xl border border-charcoal/[0.07] bg-mist px-4 py-3.5 transition-colors duration-300 hover:border-slate-blue/60 hover:bg-white"
-              >
-                <span className="flex size-9 items-center justify-center rounded-lg bg-white text-charcoal shadow-sm ring-1 ring-charcoal/5 transition-colors duration-300 group-hover:bg-charcoal group-hover:text-slate-blue-light">
-                  <Icon className="size-[18px]" aria-hidden="true" />
-                </span>
-                <span className="text-sm font-semibold text-charcoal">{label}</span>
-              </motion.li>
-            ))}
-          </motion.ul>
+          <Reveal delay={0.16}>
+            <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-ink-900/10 bg-ink-900/10 sm:grid-cols-2">
+              {highlights.map(({ label, text, icon: Icon }) => (
+                <li key={label} className="group flex gap-4 bg-paper p-5 transition-colors duration-500 hover:bg-white">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink-900 text-brass-300 transition-transform duration-500 ease-premium group-hover:-rotate-6">
+                    <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-ink-950">{label}</span>
+                    <span className="mt-1 block text-sm leading-snug text-ink-500">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -3,13 +3,22 @@ import {
   Briefcase,
   CircuitBoard,
   Cpu,
+  GraduationCap,
   Globe,
   House,
   Megaphone,
-  School,
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import type { StaticImageData } from "next/image";
+import svcAi from "@/assets/images/svc-ai.jpg";
+import svcBusiness from "@/assets/images/svc-business.jpg";
+import svcEmbedded from "@/assets/images/svc-embedded.jpg";
+import svcMarketing from "@/assets/images/svc-marketing.jpg";
+import svcMobile from "@/assets/images/svc-mobile.jpg";
+import svcPrototyping from "@/assets/images/svc-prototyping.jpg";
+import svcSmartSpace from "@/assets/images/svc-smart-space.jpg";
+import svcWeb from "@/assets/images/svc-web.jpg";
 
 export type Service = {
   id: string;
@@ -19,10 +28,13 @@ export type Service = {
   icon: LucideIcon;
   description: string;
   features: string[];
+  /** Photograph shown on the service card (Unsplash License, see src/assets/images/CREDITS.md). */
+  image: StaticImageData;
+  imageAlt: string;
 };
 
 export type ServiceCategory = {
-  id: "digital" | "electronics";
+  id: "digital" | "electronics" | "training";
   label: string;
   title: string;
   icon: LucideIcon;
@@ -33,11 +45,11 @@ export type ServiceCategory = {
 export const serviceCategories: ServiceCategory[] = [
   {
     id: "digital",
-    label: "Category A",
-    title: "Digital & Technology Solutions",
+    label: "Software & Digital Solutions",
+    title: "Digital Products & Business Systems",
     icon: Globe,
     intro:
-      "Websites, applications, automation and marketing that help businesses and institutions work smarter online.",
+      "Our primary focus: websites, applications, AI and business technology designed around how your organisation works.",
     services: [
       {
         id: "website-development",
@@ -45,14 +57,16 @@ export const serviceCategories: ServiceCategory[] = [
         enquiryName: "Website Development",
         icon: Globe,
         description:
-          "Modern, responsive and professional websites designed to establish your online presence and grow your business.",
+          "Fast, responsive websites with clear messaging and a considered visual identity for your business.",
         features: [
           "Business Websites",
           "Portfolio Websites",
-          "Educational Websites",
+          "Organisation Websites",
           "Landing Pages",
           "Website Maintenance",
         ],
+        image: svcWeb,
+        imageAlt: "Laptop on a dark desk showing source code in a code editor",
       },
       {
         id: "mobile-apps",
@@ -60,13 +74,15 @@ export const serviceCategories: ServiceCategory[] = [
         enquiryName: "Mobile Application Development",
         icon: Smartphone,
         description:
-          "User-friendly mobile applications designed to connect businesses and learners with the people they serve.",
+          "Purposeful mobile experiences that make your service, product or workflow easier to access.",
         features: [
           "Business Applications",
-          "Educational Applications",
+          "Service Applications",
           "Android Applications",
           "UI/UX Design",
         ],
+        image: svcMobile,
+        imageAlt: "Hand holding a smartphone displaying a clean mobile app interface",
       },
       {
         id: "ai-automation",
@@ -74,13 +90,15 @@ export const serviceCategories: ServiceCategory[] = [
         enquiryName: "AI Solutions & Automation",
         icon: Bot,
         description:
-          "Smart AI-powered solutions and automation systems that simplify repetitive tasks and improve how you operate.",
+          "Useful AI integrations and workflow automation to reduce repetitive work and make everyday operations smoother.",
         features: [
           "AI Chatbots",
           "Customer Enquiry Automation",
           "AI Integrations",
           "Workflow Automation",
         ],
+        image: svcAi,
+        imageAlt: "Illuminated circuit pattern glowing on a dark surface",
       },
       {
         id: "digital-marketing",
@@ -97,6 +115,8 @@ export const serviceCategories: ServiceCategory[] = [
           "Social Media Content",
           "Digital Marketing Strategy",
         ],
+        image: svcMarketing,
+        imageAlt: "Person reviewing social media content on a phone beside a laptop",
       },
       {
         id: "business-technology",
@@ -112,76 +132,112 @@ export const serviceCategories: ServiceCategory[] = [
           "Digital Transformation",
           "Technology Consulting",
         ],
+        image: svcBusiness,
+        imageAlt: "Monitor displaying an analytics dashboard with charts and metrics",
       },
     ],
   },
   {
     id: "electronics",
-    label: "Category B",
-    title: "Electronics & Engineering Solutions",
+    label: "Hardware & Electronics Solutions",
+    title: "Embedded Systems, IoT & Smart Spaces",
     icon: Cpu,
     intro:
-      "Hands-on electronics, embedded systems and automation projects for students, institutions and homes.",
+      "Connected devices and practical electronics, supported by software and engineered to solve real-world needs.",
     services: [
       {
-        id: "school-projects",
-        title: "School Projects",
-        enquiryName: "School Electronics Project",
-        icon: School,
-        description:
-          "Innovative, educational electronics projects that help school students understand practical science and emerging technology.",
-        features: [
-          "Science Exhibition Projects",
-          "Basic Electronics",
-          "Arduino Projects",
-          "STEM Models",
-          "Working Science Models",
-        ],
-      },
-      {
-        id: "college-projects",
-        title: "College Projects",
-        enquiryName: "College Electronics Project",
+        id: "prototyping-stem",
+        title: "Electronics Prototyping",
+        enquiryName: "Electronics Prototyping",
         icon: CircuitBoard,
         description:
-          "Practical engineering and electronics project development for college students, with guidance on hardware and software integration.",
+          "Concept models and proof-of-concept builds that make an electronics idea tangible and ready for its next iteration.",
         features: [
-          "IoT Projects",
-          "Embedded Systems",
-          "ESP32 & Arduino",
-          "Smart Monitoring Systems",
-          "Automation Projects",
-          "Final-Year Engineering Projects",
+          "Proof-of-concept builds",
+          "Electronics demonstrations",
+          "Arduino-based prototypes",
+          "Component selection",
+          "Technical project guidance",
         ],
+        image: svcPrototyping,
+        imageAlt: "Flat lay of electronic components: Arduino board, sensors, servos, LCD and breadboards",
       },
       {
-        id: "home-automation",
-        title: "Home Automation Projects",
-        enquiryName: "Home Automation",
+        id: "embedded-iot",
+        title: "Embedded Systems & IoT Development",
+        enquiryName: "Embedded Systems & IoT Development",
+        icon: CircuitBoard,
+        description:
+          "Custom embedded development connecting microcontrollers, sensors, firmware and applications for practical use cases.",
+        features: [
+          "ESP32 & Arduino development",
+          "Sensor and device integration",
+          "Firmware and connectivity",
+          "Monitoring and control systems",
+          "Connected prototypes",
+          "Technical documentation",
+        ],
+        image: svcEmbedded,
+        imageAlt: "Close-up of an Arduino Uno microcontroller board on a dark surface",
+      },
+      {
+        id: "smart-spaces",
+        title: "Smart Space Automation",
+        enquiryName: "Smart Space Automation",
         icon: House,
         description:
-          "Smart home solutions that bring convenience, automation and intelligent control to everyday environments.",
+          "Connected control and monitoring for homes and small spaces, designed around practical comfort and efficiency.",
         features: [
-          "Smart Lighting",
-          "Fan & Appliance Automation",
-          "IoT Home Monitoring",
-          "Energy Monitoring",
-          "Mobile-Based Device Control",
+          "Lighting and appliance control",
+          "Room and environment monitoring",
+          "Mobile-based device control",
+          "Energy-use visibility",
+          "Custom automation routines",
         ],
+        image: svcSmartSpace,
+        imageAlt: "Smart door lock controlled from a smartphone app",
+      },
+    ],
+  },
+  {
+    id: "training",
+    label: "Technology Training & Education",
+    title: "Technology Training & Education",
+    icon: GraduationCap,
+    intro:
+      "Practical, project-based programs that build real skills across software, electronics and connected technology.",
+    services: [
+      {
+        id: "technology-training",
+        title: "Technology Training & Education",
+        enquiryName: "Technology Training & Education",
+        icon: GraduationCap,
+        description:
+          "Hands-on learning through practical projects in web development, electronics, embedded systems, IoT and robotics.",
+        features: [
+          "Website development",
+          "Web technologies",
+          "Electronics & embedded systems",
+          "IoT development",
+          "Robotics & electronics projects",
+          "Practical project-based learning",
+        ],
+        image: svcPrototyping,
+        imageAlt: "Electronics components arranged on a workbench for hands-on technology projects",
       },
     ],
   },
 ];
 
 export const enquiryServiceOptions = [
-  "School Electronics Project",
-  "College Electronics Project",
-  "Home Automation",
   "Website Development",
-  "Mobile Application",
-  "AI & Automation",
-  "Digital Marketing",
-  "Social Media Management",
+  "Mobile Application Development",
+  "AI Solutions & Automation",
+  "Digital Marketing & Social Media Management",
   "Business Technology Solutions",
+  "Electronics Prototyping",
+  "Embedded Systems & IoT Development",
+  "Smart Space Automation",
+  "Technology Training & Education",
   "Other",
 ] as const;

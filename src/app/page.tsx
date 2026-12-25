@@ -2,6 +2,8 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
+import { Solutions } from "@/components/Solutions";
+import { Process } from "@/components/Process";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -15,6 +17,8 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
+        <Solutions />
+        <Process />
         <WhyChooseUs />
         <Contact />
       </main>
