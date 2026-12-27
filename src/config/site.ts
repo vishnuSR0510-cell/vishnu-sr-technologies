@@ -11,7 +11,7 @@ export const site = {
    * hosting provider (e.g. https://www.yourdomain.com) so canonical URLs,
    * Open Graph tags, sitemap.xml and robots.txt point at the real domain.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishnu-sr-technologies.web.app").replace(/\/$/, ""),
   keywords: [
     "Vishnu SR Technologies",
     "website development Chennai",
